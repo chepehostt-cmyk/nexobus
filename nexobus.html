@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexoBus — Rutas extraurbanas desde Antigua Guatemala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7f5;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    .nb-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .nb-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .nb-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.5rem;
+    }
+
+    .nb-logo-icon {
+      width: 44px;
+      height: 44px;
+      background: #1D9E75;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nb-logo-icon i { font-size: 24px; color: #fff; }
+
+    .nb-logo-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: -0.5px;
+    }
+
+    .nb-logo-text span { color: #1D9E75; }
+
+    .nb-subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-top: 0.3rem;
+    }
+
+    .nb-origin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: #555;
+      margin-top: 1rem;
+    }
+
+    .nb-origin i { font-size: 15px; color: #1D9E75; }
+
+    .nb-section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 1rem;
+    }
+
+    .nb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .nb-card {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .nb-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+    }
+
+    .nb-card-accent {
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: #1D9E75;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .nb-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .nb-ruta-badge {
+      font-size: 11px;
+      font-weight: 500;
+      background: #E1F5EE;
+      color: #0F6E56;
+      border-radius: 6px;
+      padding: 3px 9px;
+    }
+
+    .nb-card-icon {
+      width: 34px;
+      height: 34px;
+      background: #E1F5EE;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nb-card-icon i { font-size: 18px; color: #0F6E56; }
+
+    .nb-dest {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .nb-info-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 7px;
+    }
+
+    .nb-info-row i { font-size: 15px; color: #1D9E75; flex-shrink: 0; }
+
+    .nb-card-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nb-map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #1D9E75;
+      text-decoration: none;
+      border: 1px solid #5DCAA5;
+      border-radius: 7px;
+      padding: 5px 11px;
+      transition: background 0.15s;
+    }
+
+    .nb-map-btn:hover { background: #E1F5EE; }
+    .nb-map-btn i { font-size: 13px; }
+
+    .nb-freq {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    .nb-footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e8e8e8;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .nb-footer strong { color: #1D9E75; }
+
+    @media (max-width: 480px) {
+      .nb-grid { grid-template-columns: 1fr; }
+      .nb-logo-text { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nb-wrap">
+
+    <div class="nb-header">
+      <div class="nb-logo">
+        <div class="nb-logo-icon"><i class="ti ti-bus"></i></div>
+        <div class="nb-logo-text">Nexo<span>Bus</span></div>
+      </div>
+      <p class="nb-subtitle">Información de transporte extraurbano · Sacatepéquez, Guatemala</p>
+      <div class="nb-origin">
+        <i class="ti ti-map-pin"></i>
+        Salidas desde Antigua Guatemala
+      </div>
+    </div>
+
+    <p class="nb-section-label">Rutas disponibles</p>
+
+    <div class="nb-grid">
+
+      <div class="nb-card">
+        <div class="nb-card-accent"></div>
+        <div class="nb-card-header">
+          <span class="nb-ruta-badge">Ruta 01</span>
+          <div class="nb-card-icon"><i class="ti ti-building-community"></i></div>
+        </div>
+        <p class="nb-dest">Ciudad Vieja</p>
+        <div class="nb-info-row"><i class="ti ti-map-pin"></i> Mercado Municipal</div>
+        <div class="nb-info-row"><i class="ti ti-clock"></i> Desde las 6:00 AM</div>
+        <div class="nb-card-footer">
+          <a class="nb-map-btn" href="https://www.google.com/maps/dir/Antigua+Guatemala/Ciudad+Vieja,+Sacatep%C3%A9quez" target="_blank">
+            <i class="ti ti-map-2"></i> Ver ruta
+          </a>
+          <span class="nb-freq">Salidas frecuentes</span>
+        </div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-accent"></div>
+        <div class="nb-card-header">
+          <span class="nb-ruta-badge">Ruta 02</span>
+          <div class="nb-card-icon"><i class="ti ti-building-community"></i></div>
+        </div>
+        <p class="nb-dest">San Miguel Dueñas</p>
+        <div class="nb-info-row"><i class="ti ti-map-pin"></i> Alameda Santa Lucía</div>
+        <div class="nb-info-row"><i class="ti ti-clock"></i> Desde las 6:30 AM</div>
+        <div class="nb-card-footer">
+          <a class="nb-map-btn" href="https://www.google.com/maps/dir/Antigua+Guatemala/San+Miguel+Due%C3%B1as,+Sacatep%C3%A9quez" target="_blank">
+            <i class="ti ti-map-2"></i> Ver ruta
+          </a>
+          <span class="nb-freq">Salidas frecuentes</span>
+        </div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-accent"></div>
+        <div class="nb-card-header">
+          <span class="nb-ruta-badge">Ruta 03</span>
+          <div class="nb-card-icon"><i class="ti ti-building-community"></i></div>
+        </div>
+        <p class="nb-dest">San Antonio Aguas Calientes</p>
+        <div class="nb-info-row"><i class="ti ti-map-pin"></i> Terminal de Buses</div>
+        <div class="nb-info-row"><i class="ti ti-clock"></i> Desde las 5:30 AM</div>
+        <div class="nb-card-footer">
+          <a class="nb-map-btn" href="https://www.google.com/maps/dir/Antigua+Guatemala/San+Antonio+Aguas+Calientes,+Sacatep%C3%A9quez" target="_blank">
+            <i class="ti ti-map-2"></i> Ver ruta
+          </a>
+          <span class="nb-freq">Salidas frecuentes</span>
+        </div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-accent"></div>
+        <div class="nb-card-header">
+          <span class="nb-ruta-badge">Ruta 04</span>
+          <div class="nb-card-icon"><i class="ti ti-building-community"></i></div>
+        </div>
+        <p class="nb-dest">Santa Catarina Barahona</p>
+        <div class="nb-info-row"><i class="ti ti-map-pin"></i> Mercado Municipal</div>
+        <div class="nb-info-row"><i class="ti ti-clock"></i> Desde las 6:00 AM</div>
+        <div class="nb-card-footer">
+          <a class="nb-map-btn" href="https://www.google.com/maps/dir/Antigua+Guatemala/Santa+Catarina+Barahona,+Sacatep%C3%A9quez" target="_blank">
+            <i class="ti ti-map-2"></i> Ver ruta
+          </a>
+          <span class="nb-freq">Salidas frecuentes</span>
+        </div>
+      </div>
+
+      <div class="nb-card">
+        <div class="nb-card-accent"></div>
+        <div class="nb-card-header">
+          <span class="nb-ruta-badge">Ruta 05</span>
+          <div class="nb-card-icon"><i class="ti ti-building-community"></i></div>
+        </div>
+        <p class="nb-dest">San Juan del Obispo</p>
+        <div class="nb-info-row"><i class="ti ti-map-pin"></i> Alameda Santa Lucía</div>
+        <div class="nb-info-row"><i class="ti ti-clock"></i> Desde las 6:30 AM</div>
+        <div class="nb-card-footer">
+          <a class="nb-map-btn" href="https://www.google.com/maps/dir/Antigua+Guatemala/San+Juan+del+Obispo,+Sacatep%C3%A9quez" target="_blank">
+            <i class="ti ti-map-2"></i> Ver ruta
+          </a>
+          <span class="nb-freq">Salidas frecuentes</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="nb-footer">
+      <p>Información orientativa · Verifica horarios directamente con el transportista</p>
+      <p style="margin-top:6px;"><strong>NexoBus</strong> · Antigua Guatemala, Sacatepéquez</p>
+    </div>
+
+  </div>
+</body>
+</html>
